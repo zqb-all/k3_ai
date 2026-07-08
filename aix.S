@@ -44,8 +44,8 @@ _start:
     ld      a0, 16(sp)          # argv[1] (filename)
     addi    a1, sp, 16          # pointer to argv[1..]
     ld      a3, (sp)            # argc
-    addi    a2, sp, 24	
-    sh3add  a2, a3, a2          # envp
+    addi    a2, sp, 16
+    sh3add  a2, a3, a2          # envp = sp + 16 + 8*argc
     li      a7, 221             # __NR_execve
     ecall                       # shouldn't return
 
